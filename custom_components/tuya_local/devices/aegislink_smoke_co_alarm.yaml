@@ -1,0 +1,59 @@
+name: Smoke and CO alarm
+products:
+  - id: xs33zvw7zd3d1zaf
+    manufacturer: Aegislink
+    model: Wi-Fi Combination Alarm
+entities:
+  - entity: binary_sensor
+    class: smoke
+    dps:
+      - id: 1
+        type: string
+        name: sensor
+        mapping:
+          - dps_val: alarm
+            value: true
+          - dps_val: normal
+            value: false
+  - entity: sensor
+    name: Self-test
+    class: enum
+    category: diagnostic
+    dps:
+      - id: 9
+        type: string
+        name: sensor
+        optional: true
+        mapping:
+          - dps_val: checking
+            value: Checking
+          - dps_val: check_success
+            value: Passed
+          - dps_val: check_failure
+            value: Failed
+          - dps_val: others
+            value: Other
+  - entity: sensor
+    name: Battery level
+    class: enum
+    category: diagnostic
+    dps:
+      - id: 14
+        type: string
+        name: sensor
+        optional: true
+        mapping:
+          - dps_val: low
+            value: Low
+          - dps_val: middle
+            value: Medium
+          - dps_val: high
+            value: High
+  - entity: switch
+    name: Mute
+    icon: "mdi:volume-off"
+    dps:
+      - id: 16
+        type: boolean
+        name: switch
+        optional: true

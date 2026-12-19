@@ -1,0 +1,25 @@
+name: Illuminance sensor
+products:
+  - id: nrn9gr5ynttravxf
+    model: Brightness Sensor
+  - id: do6txrcw
+    model: Luminance sensor
+entities:
+  - entity: sensor
+    class: illuminance
+    dps:
+      - id: 2
+        type: integer
+        name: sensor
+        unit: lx
+        class: measurement
+  - entity: sensor
+    class: battery
+    category: diagnostic
+    dps:
+      - id: 4
+        type: integer
+        name: sensor
+        optional: true
+        unit: "%"
+        class: measurement
