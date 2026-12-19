@@ -70,14 +70,6 @@ entities:
       - id: 10
         type: boolean
         name: switch
-  - entity: light
-    translation_key: indicator
-    category: config
-    dps:
-      - id: 29
-        type: boolean
-        optional: true
-        name: switch
   - entity: sensor
     class: temperature
     dps:
